@@ -5,6 +5,17 @@ from pathlib import Path
 from prompt_toolkit import PromptSession
 from prompt_toolkit.history import InMemoryHistory
 
+"""
+STANDARD ANSI ESCAPE SEQUENCES:
+- UP ARROW: '\\x1b[A'
+- DOWN ARROW: '\\x1b[B'
+- RIGHT ARROW: '\\x1b[C'
+- LEFT ARROW: '\\x1b[D'
+- ENTER/SUBMIT: '\\r' or '\\n'
+"""
+
+
+
 class Command:
 
     def __init__(self, command: str, is_redirected: bool = False, is_redirected_error: bool = False, 
@@ -90,13 +101,20 @@ def print_history(command: Command, memory: InMemoryHistory) -> None:
             print(f"    {i + 1} {current_memory[i]}")
     
 
+def create_session(memory, input=None, output=None):
+    session = PromptSession(history=memory, 
+                            input=input,
+                            output=output)
+    return session
+
 
 def main():
     # print("Hello")
-    memory = InMemoryHistory()
-    session = PromptSession(
-        history=memory
-    )
+    # memory = InMemoryHistory()
+    # session = PromptSession(
+    #     history=memory
+    # )
+    session = create_session(memory=InMemoryHistory())
 
 
     # The main Read-Eval-Print-Loop (i.e. REPL)
