@@ -110,11 +110,11 @@ def create_session(memory, input=None, output=None):
 
 def main():
     # print("Hello")
-    # memory = InMemoryHistory()
+    memory = InMemoryHistory()
     # session = PromptSession(
     #     history=memory
     # )
-    session = create_session(memory=InMemoryHistory())
+    session = create_session(memory=memory)
 
 
     # The main Read-Eval-Print-Loop (i.e. REPL)
