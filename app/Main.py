@@ -20,10 +20,14 @@ class Command:
 
     def __init__(self, command: str, is_redirected: bool = False, is_redirected_error: bool = False, 
                  is_redirected_append: bool = False, is_redirected_append_error: bool = False):
-        command = command.split(" ")
-        # command = self.string_parser(command)
-        self.command = command[0]
-        self.args = command[1:]
+        # command = command.split(" ")
+        command = self.string_parser(command)
+        if command:
+            self.command = command[0]
+            self.args = command[1:]
+        else:
+            self.command = ""
+            self.args = []
         self.is_redirected = is_redirected
         self.is_redirected_error = is_redirected_error
         self.is_redirected_append = is_redirected_append
@@ -32,6 +36,7 @@ class Command:
         self.sub_commands = [] # Only used when the command contains a pipeline symbol
 
     def string_parser(self, command: str) -> list[str]:
+
         if "\"" in command:
             command = command.split("\"")
         else:
@@ -41,7 +46,9 @@ class Command:
         for token in command:
             if token and token != " ":
                 to_return.append(token)
-        to_return[0] = to_return[0].strip()
+        # print(to_return)
+        if to_return:
+            to_return[0] = to_return[0].strip()
         return to_return
 
     def find_redirects(self):
