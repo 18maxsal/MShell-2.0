@@ -43,7 +43,7 @@ class Command:
         length = len(command)
         token = ""
         while curr_index < length:
-            if command[curr_index] == "\"":
+            if command[curr_index] == "\"" or command[curr_index] == "\'":
                 literal = command[curr_index]
                 curr_index += 1
                 while curr_index < length and command[curr_index] != literal:

@@ -7,12 +7,16 @@ is due to the command object calling the split string method at the time of
 writing these tests.
 """
 
+#TODO: Update testers so that their result refers to command.command 
+# and command.arg variables. 
 
 def test_command_parser1():
-    command = Main.Command("hello world")
-    command.command = "hello world"
-    result = command.string_parser(command.command)
-    assert result == ["hello", "world"]
+    command = Main.Command("echo hello world")
+    # command.command = "hello world"
+    # result = command.string_parser(command.command)
+    # assert result == ["echo", "hello", "world"]
+    assert command.command == "echo"
+    assert command.args == ["hello", "world"]
 
 def test_command_parser2():
     command = Main.Command("hello world")
@@ -56,5 +60,26 @@ def test_command_parser8():
     result = command.string_parser(command.command)
     assert result == ["echo", "helloworld"]
 
+def test_command_parser9():
+    command = Main.Command("echo \"hello\"world")
+    command.command = "echo \"hello\"world"
+    result = command.string_parser(command.command)
+    assert result == ["echo", "helloworld"]
 
+def test_command_parser10():
+    command = Main.Command("echo \'hello     world\'")
+    command.command = "echo \'hello     world\'"
+    result = command.string_parser(command.command)
+    assert result == ["echo", "hello     world"]
 
+def test_command_parser11():
+    command = Main.Command("echo \'hello\'\'world\'")
+    command.command = "echo \'hello\'\'world\'"
+    result = command.string_parser(command.command)
+    assert result == ["echo", "helloworld"]
+
+def test_command_parser12():
+    command = Main.Command("echo hello\'\'world")
+    command.command = "echo hello\'\'world"
+    result = command.string_parser(command.command)
+    assert result == ["echo", "helloworld"]
