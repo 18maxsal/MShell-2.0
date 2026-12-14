@@ -83,3 +83,21 @@ def test_command_parser12():
     command.command = "echo hello\'\'world"
     result = command.string_parser(command.command)
     assert result == ["echo", "helloworld"]
+
+
+
+@pytest.mark.parametrize(
+    "test_command, expected_command, expected_args",
+    [
+        ("echo hello world", "echo",["hello", "world"]),
+        ("echo      hello world", "echo", ["hello", "world"])
+    ],
+    ids=[
+        "normal_command_no_quotes",
+        "normal_command_no_quotes_extra_whitespace"
+    ],
+)
+def test_parser_general(test_command: str, expected_command: str, expected_args: list[str]):
+    command = Main.Command(test_command)
+    assert command.command == expected_command
+    assert command.args == expected_args
