@@ -22,6 +22,7 @@ class Command:
                  is_redirected_append: bool = False, is_redirected_append_error: bool = False):
         # command = command.split(" ")
         command = self.string_parser(command)
+        # print(command)
         if command:
             self.command = command[0]
             self.args = command[1:]
@@ -36,20 +37,48 @@ class Command:
         self.sub_commands = [] # Only used when the command contains a pipeline symbol
 
     def string_parser(self, command: str) -> list[str]:
+        # print(command)
+        curr_index = 0
+        to_return  = []
+        length = len(command)
+        token = ""
+        while curr_index < length:
+            if command[curr_index] == "\"":
+                literal = command[curr_index]
+                curr_index += 1
+                while curr_index < length and command[curr_index] != literal:
+                    token += command[curr_index]
+                    curr_index += 1
+            elif command[curr_index] != " ":
+                token += command[curr_index]
 
-        if "\"" in command:
-            command = command.split("\"")
-        else:
-            command = command.split(" ")
-
-        to_return = []
-        for token in command:
-            if token and token != " ":
-                to_return.append(token)
-        # print(to_return)
-        if to_return:
-            to_return[0] = to_return[0].strip()
+            else:
+                if token:
+                    to_return.append(token)
+                token = ""
+            curr_index += 1
+        if token:
+            to_return.append(token)
         return to_return
+
+
+
+
+        # if "\"" in command:
+        #     command = command.split("\"")
+        # else:
+        #     command = command.split(" ")
+
+        # print(command)
+        # to_return = []
+        # for token in command:
+        #     if token and token != " ":
+        #         to_return.append(token)
+        # # print(to_return)
+        # if to_return:
+        #     to_return[0] = to_return[0].strip()
+        # print(to_return)
+        # return to_return
 
     def find_redirects(self):
         pass

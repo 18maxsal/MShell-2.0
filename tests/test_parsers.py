@@ -26,5 +26,35 @@ def test_command_parser3():
     result = command.string_parser(command.command)
     assert result == ["echo", "hello world"]
 
+def test_command_parser4():
+    command = Main.Command("echo      \"hello world\"")
+    command.command = "echo      \"hello world\""
+    result = command.string_parser(command.command)
+    assert result == ["echo", "hello world"]
+
+def test_command_parser5():
+    command = Main.Command("echo \"hello     world\"")
+    command.command = "echo \"hello     world\""
+    result = command.string_parser(command.command)
+    assert result == ["echo", "hello     world"]
+
+def test_command_parser6():
+    command = Main.Command("echo \"hello     world\"")
+    command.command = "echo \"hello     world\""
+    result = command.string_parser(command.command)
+    assert result == ["echo", "hello     world"]
+
+def test_command_parser7():
+    command = Main.Command("echo \"hello\"\"world\"")
+    command.command = "echo \"hello\"\"world\""
+    result = command.string_parser(command.command)
+    assert result == ["echo", "helloworld"]
+
+def test_command_parser8():
+    command = Main.Command("echo hello\"\"world")
+    command.command = "echo hello\"\"world"
+    result = command.string_parser(command.command)
+    assert result == ["echo", "helloworld"]
+
 
 
