@@ -106,7 +106,8 @@ def test_change_directory1(tmp_path, monkeypatch):
     destination.mkdir()
 
     monkeypatch.chdir(tmp_path)
-    command = Main.Command(f"cd {str(destination)}")
+    # command = Main.Command(f"cd {str(destination)}")
+    command = Main.Command(f"cd \"{str(destination)}\"")
     Main.change_directory(command)
 
     assert Path.cwd() == destination.resolve()
@@ -118,7 +119,8 @@ def test_change_directory2(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     oringinal_directory = Path.cwd()
     destination = str(tmp_path / "someDirectoryHere")
-    command = Main.Command(f"cd {destination}")
+    # command = Main.Command(f"cd {destination}")
+    command = Main.Command(f"cd \"{destination}\"")
     Main.change_directory(command)
     captured_output = capsys.readouterr()
     assert captured_output.out == f"cd: {os.path.realpath(destination)}: No such file or directory\n"

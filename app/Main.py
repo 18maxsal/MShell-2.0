@@ -49,6 +49,10 @@ class Command:
                 while curr_index < length and command[curr_index] != literal:
                     token += command[curr_index]
                     curr_index += 1
+            elif command[curr_index] == "\\":
+                curr_index += 1
+                if curr_index < length:
+                    token += command[curr_index]
             elif command[curr_index] != " ":
                 token += command[curr_index]
 
@@ -119,6 +123,8 @@ def pwd_helper() -> str:
     return Path.cwd()
 
 def change_directory(command: Command) -> str | None:
+
+    # print(command.args)
 
     # Takes user to home directory
     if command.args[0] == "~":
