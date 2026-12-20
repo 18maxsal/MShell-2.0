@@ -47,6 +47,16 @@ class Command:
                 literal = command[curr_index]
                 curr_index += 1
                 while curr_index < length and command[curr_index] != literal:
+                    if command[curr_index] == "\\":
+                        if curr_index + 1 < length and command[curr_index + 1] == "\"":
+                            curr_index += 1
+                        elif curr_index + 1 < length and command[curr_index + 1] == "\\":
+                            curr_index += 1
+                    #         token += command[curr_index]
+                    #     else:
+                    #         token += command[curr_index]
+                    # else:
+                    #     token += command[curr_index]
                     token += command[curr_index]
                     curr_index += 1
             elif command[curr_index] == "\\":

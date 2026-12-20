@@ -101,7 +101,9 @@ writing these tests.
         ("echo hello\'\'world", "echo", ["helloworld"]),
         ("echo \'hello\\\nworld\'", "echo", ["hello\\\nworld"]),
         ("echo \'hello\"world\'", "echo", ["hello\"world"]),
-        ("echo \'\\\\//////\\\\'", "echo", ["\\\\//////\\\\"]),
+        ("echo \'\\\\//////\\\\'", "echo", ["\\//////\\"]),
+        ("echo \"just'one'\\n'backslash\"", "echo", ["just'one'\\n'backslash"]),
+        ("echo \"inside\\\"literal_quote.\"outside\\\"", "echo", ["inside\"literal_quote.outside\""]),
 
     ],
     ids=[
@@ -118,6 +120,8 @@ writing these tests.
         "normal_command_backslash_in_single_quotes",
         "normal_command_another_backslash_in_single_quotes",
         "normal_command_a_bunch_of_forward_and_backslashes",
+        "normal_command_backslash_more_backslashes_in_double_quotes",
+        "normal_command_backslash_in_double_quotes_complicated",
     ],
 )
 def test_parser_general(test_command: str, expected_command: str, expected_args: list[str]):
