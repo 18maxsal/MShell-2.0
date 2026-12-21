@@ -80,6 +80,13 @@ def test_run_external_command2():
 
     assert result == False
 
+def test_run_external_command3(mock_input):
+    command = Main.Command("\"Python\"")
+    mock_input.send_text("exit()\n")
+    result = Main.run_external_command(command)
+
+    assert result == True
+
 
 def test_pwd_helper1():
     """
