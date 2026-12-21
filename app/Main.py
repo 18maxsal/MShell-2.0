@@ -21,6 +21,12 @@ class Command:
     def __init__(self, command: str, is_redirected: bool = False, is_redirected_error: bool = False, 
                  is_redirected_append: bool = False, is_redirected_append_error: bool = False):
         # command = command.split(" ")
+        self.is_redirected = is_redirected
+        self.is_redirected_error = is_redirected_error
+        self.is_redirected_append = is_redirected_append
+        self.is_redirected_append_error = is_redirected_append_error
+
+        self.sub_commands = [] # Only used when the command contains a pipeline symbol
         command = self.string_parser(command)
         # print(command)
         if command:
@@ -29,12 +35,8 @@ class Command:
         else:
             self.command = ""
             self.args = []
-        self.is_redirected = is_redirected
-        self.is_redirected_error = is_redirected_error
-        self.is_redirected_append = is_redirected_append
-        self.is_redirected_append_error = is_redirected_append_error
 
-        self.sub_commands = [] # Only used when the command contains a pipeline symbol
+        # self.find_redirects()
 
     def string_parser(self, command: str) -> list[str]:
         # print(command)
@@ -63,6 +65,11 @@ class Command:
                 curr_index += 1
                 if curr_index < length:
                     token += command[curr_index]
+            
+            elif command[curr_index] in SPECIAL_SYMBOLS:
+                if command[curr_index] == ">" or command[curr_index] == "1>":
+                    self.is_redirected = True
+
             elif command[curr_index] != " ":
                 token += command[curr_index]
 
@@ -94,14 +101,24 @@ class Command:
         # print(to_return)
         # return to_return
 
-    def find_redirects(self):
+    def find_redirects(self) -> None:
         pass
+        # new_args_list = []
+
+        # for arg in self.args:
+        #     if arg == ">":
+        #         self.is_redirected = True
+        #     else:
+        #         new_args_list.append(arg)
+
+        
 
     def pipeline_parser(self):
         pass
 
 
-BUILT_INS = ["exit", "echo", "type", "pwd", "cd", "history"]
+BUILT_INS = ["exit", "echo", "type", "pwd", "cd", "history", "cat"]
+SPECIAL_SYMBOLS = [">", "1>"]
 
 def echo_helper(command: Command) -> str | None:
     return " ".join(command.args).strip()
@@ -152,6 +169,15 @@ def change_directory(command: Command) -> str | None:
 
     return
 
+def cat(command: Command) -> str | None:
+    to_return = ""
+
+    with open(command.args[0], "r", encoding="utf-8") as file:
+        for line in file:
+            to_return += line
+    return to_return
+
+
 def print_history(command: Command, memory: InMemoryHistory) -> None:
     current_memory = memory.get_strings()
     if len(command.args) > 0:
@@ -183,10 +209,13 @@ def main():
     # The main Read-Eval-Print-Loop (i.e. REPL)
     while True:
         # command = session.prompt("$ ")
+        result = ""
         command = Command(session.prompt("$ "))
+        # print(command.is_redirected)
         if command.command == "echo":
             result = echo_helper(command)
-            print(result)
+            if result and not command.is_redirected:
+                print(result)
         elif command.command == "type":
             result = type_helper(command)
             print(result)
@@ -198,6 +227,9 @@ def main():
             change_directory(command)
         elif command.command == "history":
             print_history(command, memory)
+        elif command.command == "cat":
+            result = cat(command)
+            print(result)
         elif command.command == "exit":
             break
         # print(type(command.command))
@@ -208,6 +240,8 @@ def main():
                 print(f"{command.command}: command not found")
         # print(f"Given command: {command.command}")
         # break
+        if result and command.is_redirected:
+            pass
 
 
 if __name__ == "__main__":
